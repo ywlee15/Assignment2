@@ -1,0 +1,98 @@
+---
+output: github_document
+---
+
+# KRR
+
+## Description
+
+KRR is an R package for fitting kernel ridge regression
+models using the Gaussian kernel and predicting response
+values for new data.
+
+## Installation
+
+```{r, eval=FALSE}
+devtools::install_github("ywlee15/Problem1")
+```
+
+## Example
+
+### 1. Simulation of regression data
+
+Generate 150 observations from a nonlinear regression
+function with normally distributed errors.
+
+```{r}
+library(Problem1)
+
+set.seed(1)
+
+n = 150
+X = matrix(runif(n, -1, 1), ncol = 1)
+
+ftrue = function(x) sin(2*pi*x) + 0.5*cos(4*pi*x)
+
+y = ftrue(X[,1]) + rnorm(n, sd = 0.1)
+
+plot(X, y)
+```
+
+### 2. Fit a KRR model
+
+Fit a kernel ridge regression model using rho = 10
+and lambda = 0.0001.
+
+```{r}
+fit = krr_fit(X, y, rho = 10, lambda = 0.0001)
+
+head(fit$coefficients)
+head(fit$fitted_values)
+```
+
+### 3. Prediction
+
+Generate 300 new observations and calculate
+the predicted response values.
+
+```{r}
+n_new = 300
+X_new = matrix(seq(-1, 1, len = n_new), ncol = 1)
+
+y_pred = predict(fit, X_new)
+
+head(y_pred)
+```
+
+### 4. Visualization
+
+Compare the observed data, true regression function,
+and KRR predictions.
+
+```{r}
+plot(X[,1], y,
+     main = "Kernel Ridge Regression",
+     xlab = "x",
+     ylab = "y",
+     pch = 16,
+     col = "gray")
+
+lines(X_new[,1], ftrue(X_new[,1]),
+      col = "red", lwd = 2, lty = 2)
+
+lines(X_new[,1], y_pred,
+      col = "blue", lwd = 2)
+
+legend("topright",
+       legend = c("True function", "KRR prediction"),
+       col = c("red", "blue"),
+       lty = c(2, 1),
+       lwd = 2)
+```
+
+## Interpretation
+
+The KRR model estimates a nonlinear regression function
+using the Gaussian kernel. The parameter rho controls
+the kernel similarity, while lambda controls the degree
+of regularization.

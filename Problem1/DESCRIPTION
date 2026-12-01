@@ -1,0 +1,20 @@
+Package: Problem1
+Type: Package
+Title: Kernel Ridge Regression with Gaussian Kernel
+Version: 0.1.0
+Authors@R: c(
+    person(
+      "Yeonwoo", "Lee",
+      email = "tiara031015@gmail.com",
+      role = c("aut", "cre")
+    )
+  )
+Description: Provides functions for fitting kernel ridge
+    regression models using the Gaussian kernel and
+    predicting response values for new data.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Config/roxygen2/version: 8.1.1
+Imports:
+    stats
